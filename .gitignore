@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Local SQLite database and generated deployments
+server/platform.db
+server/platform.db-shm
+server/platform.db-wal
+server/deployments/
+
+# Environment variables
+.env
+.env.local
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
