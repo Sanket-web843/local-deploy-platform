@@ -12,12 +12,39 @@ db.exec(`
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     local_path TEXT NOT NULL,
-    app_type TEXT NOT NULL CHECK (app_type IN ('Vite', 'MERN')),
+    app_type TEXT NOT NULL CHECK (app_type IN ('Vite', 'MERN', 'Static', 'Python', 'Java')),
     status TEXT NOT NULL DEFAULT 'Not Deployed',
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
   )
 `);
+
+// Migrate existing projects table if it still has the old app_type CHECK constraint
+const projectsTableSql = db
+  .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'projects'")
+  .get()?.sql;
+
+if (projectsTableSql && !projectsTableSql.includes("'Python'")) {
+  db.exec(`
+    PRAGMA foreign_keys = OFF;
+    BEGIN TRANSACTION;
+    CREATE TABLE projects_new (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      local_path TEXT NOT NULL,
+      app_type TEXT NOT NULL CHECK (app_type IN ('Vite', 'MERN', 'Static', 'Python', 'Java')),
+      status TEXT NOT NULL DEFAULT 'Not Deployed',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    INSERT INTO projects_new (id, name, local_path, app_type, status, created_at, updated_at)
+    SELECT id, name, local_path, app_type, status, created_at, updated_at FROM projects;
+    DROP TABLE projects;
+    ALTER TABLE projects_new RENAME TO projects;
+    COMMIT;
+    PRAGMA foreign_keys = ON;
+  `);
+}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS deployments (

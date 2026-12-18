@@ -15,8 +15,8 @@ export function AboutPage() {
         <p>
           LocalHost was built as a college project to understand how platforms
           like Netlify or Vercel work behind the scenes. Instead of deploying
-          to the cloud, it lets you manage, build, and preview your own Vite
-          (and later MERN) projects right on your own computer.
+          to the cloud, it lets you manage, build, and preview your own Vite,
+          HTML/CSS/JS, Python, and Java projects right on your own computer.
         </p>
       </div>
 
@@ -25,15 +25,18 @@ export function AboutPage() {
         <ul className="about-list">
           <li>
             <strong>Save your project:</strong> Add a project name, its local
-            folder path, and its type (Vite or MERN). Everything is saved in a
-            local SQLite database.
+            folder path, and its type (Vite, HTML/CSS/JS Static, Python, Java,
+            or MERN). Everything is saved in a local SQLite database.
           </li>
           <li>
             <strong>Build &amp; version:</strong> When you click{' '}
-            <strong>Deploy</strong> on a Vite project, the local Express API
-            runs <code>npm run build</code> and copies the <code>dist</code>{' '}
-            output into its own versioned folder (<code>v1</code>,{' '}
-            <code>v2</code>, etc.).
+            <strong>Deploy</strong>, the local Express API builds/copies your
+            project into its own versioned folder (<code>v1</code>,{' '}
+            <code>v2</code>, etc.)—running <code>npm run build</code> for
+            Vite, copying static HTML/CSS/JS files, launching Python apps
+            (including Streamlit, Flask, FastAPI, and Django), or compiling and
+            running Java apps (Maven, Gradle, <code>javac</code>, or{' '}
+            <code>.jar</code>).
           </li>
           <li>
             <strong>Serve locally:</strong> Each successful build can be opened

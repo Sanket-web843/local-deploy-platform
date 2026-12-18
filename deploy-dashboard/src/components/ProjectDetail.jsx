@@ -97,7 +97,7 @@ export function ProjectDetail({
     }
   }
 
-  const isVite = project.appType === 'Vite';
+  const canDeploy = project.appType !== 'MERN';
   const statusClass = STATUS_CLASS[project.status] || 'status-idle';
 
   return (
@@ -134,7 +134,7 @@ export function ProjectDetail({
           >
             {isDeleting ? 'Removing...' : 'Remove'}
           </button>
-          {isVite ? (
+          {canDeploy ? (
             <button
               type="button"
               className="btn btn-primary"
@@ -190,7 +190,7 @@ export function ProjectDetail({
             <p className="muted-text">Loading history...</p>
           ) : deployments.length === 0 ? (
             <p className="muted-text">
-              No deployments yet. Click Deploy to build and serve this Vite app.
+              No deployments yet. Click Deploy to build and serve this {project.appType} app.
             </p>
           ) : (
             <ul className="history-list">

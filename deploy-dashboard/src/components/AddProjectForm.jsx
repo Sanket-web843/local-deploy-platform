@@ -87,6 +87,9 @@ export function AddProjectForm({ initialProject, onSave, onCancel, isSaving }) {
             disabled={isSaving}
           >
             <option value="Vite">Vite (Frontend)</option>
+            <option value="Static">HTML / CSS / JS (Static)</option>
+            <option value="Python">Python (Flask / FastAPI / Django)</option>
+            <option value="Java">Java (Maven / Gradle / JAR)</option>
             <option value="MERN">MERN (Frontend + Express)</option>
           </select>
         </div>
